@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="420" viewBox="0 0 420 420">
+ <filter id="t" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%">
+  <feTurbulence type="fractalNoise" baseFrequency=".025 .045" numOctaves="6" seed="12" stitchTiles="stitch" result="cloud"/>
+  <feTurbulence baseFrequency=".05 .09" type="turbulence" numOctaves="4" stitchTiles="stitch"/>
+  <feDisplacementMap in="cloud" scale="42" xChannelSelector="R" yChannelSelector="G"/>
+  <feColorMatrix type="saturate" values="0"/>
+  <feComponentTransfer><feFuncR type="linear" slope="3.7" intercept="-1.35"/><feFuncG type="linear" slope="3.7" intercept="-1.35"/><feFuncB type="linear" slope="3.7" intercept="-1.35"/><feFuncA type="linear" slope="0" intercept="1"/></feComponentTransfer>
+ </filter>
+ <rect width="100%" height="100%" filter="url(#t)"/>
+</svg>

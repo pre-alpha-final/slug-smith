@@ -52,10 +52,24 @@ const bonsai = z.strictObject({
   pot: color,
   wind: pct,
 });
+const glass = z.strictObject({
+  style: z.enum(["cathedral", "deco", "mosaic"]),
+  sectors: integer(16, 6),
+  rotation: integer(359),
+  lead: integer(10, 2),
+  texture: pct,
+  colors: z.tuple([color, color, color, color, color, color]),
+  phase: integer(5),
+  paint: z
+    .string()
+    .max(481)
+    .regex(/^[0-5.]*$/),
+});
+export type Glass = z.infer<typeof glass>;
 export type Brand = z.infer<typeof brand>;
 export type Metro = z.infer<typeof metro>;
 export type Bonsai = z.infer<typeof bonsai>;
-export type Data = Brand | Metro | Bonsai;
+export type Data = Brand | Metro | Bonsai | Glass;
 export type Props<T> = { data: T; edit: boolean; update: (d: T) => boolean };
 export const templates = {
   brand: {
@@ -97,6 +111,27 @@ export const templates = {
       season: 1,
       pot: "#365461",
       wind: 35,
+    },
+  },
+  glass: {
+    title: "Stained Glass",
+    schema: glass,
+    initial: {
+      style: "cathedral",
+      sectors: 12,
+      rotation: 0,
+      lead: 5,
+      texture: 76,
+      colors: [
+        "#203fbb",
+        "#34bdec",
+        "#ed3154",
+        "#ffae25",
+        "#fff2bc",
+        "#393085",
+      ] as Glass["colors"],
+      phase: 0,
+      paint: "",
     },
   },
 } satisfies Record<string, { title: string; schema: z.ZodType; initial: Data }>;

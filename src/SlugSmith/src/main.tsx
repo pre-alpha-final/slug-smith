@@ -36,12 +36,14 @@ import {
 import { Cover } from "./covers";
 
 const editors = {
+  glass: lazy(() => import("./Glass")),
   brand: lazy(() => import("./Brand")),
   metro: lazy(() => import("./Metro")),
   bonsai: lazy(() => import("./Bonsai")),
 };
 const base = location.href.split("#")[0].split("?")[0];
 const description = {
+  glass: "Pattern and paint a rose window.",
   brand: "Design a logo, palette and typography.",
   metro: "Draw a transit network and trace routes.",
   bonsai: "Grow and shape a living 3D tree.",
@@ -146,6 +148,7 @@ function Studio({ session, worker }: { session: Session; worker: Worker }) {
     fail("");
     worker.onmessage = ({ data: r }) => {
       if (r.seq !== seq.current) return;
+      timer.current = 0;
       try {
         if (r.error) throw Error(r.error);
         const url = base + "#/" + id + "/1/" + r.payload;
@@ -214,9 +217,11 @@ function Studio({ session, worker }: { session: Session; worker: Worker }) {
     return () => window.removeEventListener("keydown", key);
   });
   async function copy() {
-    const result = busy
-      ? new Promise<string>((resolve) => pending.current.push(resolve))
-      : Promise.resolve(location.href);
+    // The timer ID stays set until the latest worker reply, even before React renders busy.
+    const result =
+      timer.current !== 0
+        ? new Promise<string>((resolve) => pending.current.push(resolve))
+        : Promise.resolve(location.href);
     try {
       if (typeof ClipboardItem !== "undefined" && navigator.clipboard?.write) {
         await navigator.clipboard.write([

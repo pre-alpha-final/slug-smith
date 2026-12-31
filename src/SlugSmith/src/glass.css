@@ -1,0 +1,181 @@
+.glassPanel .tabs {
+  gap: 1px;
+}
+.glassPanel .tabs button {
+  font-size: 12px;
+  white-space: nowrap;
+  padding: 9px 5px;
+}
+.glassPanel select {
+  margin: 0;
+}
+.glassPanel p {
+  margin: 6px 0;
+}
+.glassPanel .wide {
+  margin: 10px 0 0;
+}
+.glassPanel .row label {
+  margin: 8px 0;
+}
+.glassSwatches {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 8px;
+  margin: 17px 2px 11px;
+}
+.glassSwatches button {
+  aspect-ratio: 1;
+  border: 1px solid #ffffff37;
+}
+.glassSwatches button[aria-pressed="true"] {
+  box-shadow:
+    0 0 0 2px #18191c,
+    0 0 0 4px white;
+}
+.glassSwatches button:focus-visible {
+  outline-offset: 4px;
+}
+.glassStage {
+  container-type: size;
+  --sun: 50%;
+  --shift: 0%;
+  --slant: 0deg;
+  background: radial-gradient(
+    ellipse at var(--sun) 36%,
+    #484248 0,
+    #242230 32%,
+    #10101b 62%,
+    #07070d 88%
+  );
+}
+.glassStage:before,
+.glassStage:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.glassStage:before {
+  background:
+    repeating-linear-gradient(
+      90deg,
+      transparent 0 9%,
+      #05040a45 9.2%,
+      #fff1c011 9.5%,
+      transparent 10%
+    ),
+    linear-gradient(
+      180deg,
+      transparent 0 81%,
+      #090911 81%,
+      #393543 82%,
+      #141323 83%,
+      #1b1924
+    );
+  mask-image: radial-gradient(ellipse at 50% 30%, transparent 20%, black 89%);
+}
+.glassStage:after {
+  background-image: url("./glass-grain.svg");
+  mix-blend-mode: soft-light;
+  opacity: 0.095;
+}
+.glassWindow {
+  position: absolute;
+  top: 3%;
+  height: min(78cqh, 87cqw);
+  aspect-ratio: 1;
+  isolation: isolate;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 2px #050409,
+    0 0 0 5px #423535,
+    0 0 0 9px #0f0c12,
+    0 0 0 10px #534442,
+    0 0 44px 10px #040108b0;
+}
+.glassArt,
+.glassSurface,
+.glassShine,
+.glassProjection {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+}
+.glassArt {
+  filter: saturate(1.16) brightness(1.07);
+}
+.glassArt[tabindex] [data-pane] {
+  cursor: crosshair;
+}
+.glassArt:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 12px;
+}
+.glassArt .lit {
+  stroke: white;
+  stroke-width: 6px;
+  fill-opacity: 0.68;
+}
+.glassSurface,
+.glassShine,
+.glassProjection {
+  pointer-events: none;
+}
+.glassSurface {
+  mix-blend-mode: overlay;
+  background: url("./glass-grain.svg") center / 52%;
+  opacity: calc(var(--grain) * 0.81);
+}
+.glassShine {
+  background:
+    radial-gradient(
+      ellipse 42% 52% at var(--sun) 34%,
+      #fff9cd60,
+      #ffd79120 36%,
+      transparent 94%
+    ),
+    radial-gradient(circle, #fff9bd32, transparent 60%);
+  mix-blend-mode: screen;
+}
+.glassProjection {
+  top: 103%;
+  left: -24%;
+  height: 45%;
+  width: 148%;
+  transform: translateX(var(--shift)) skewX(var(--slant));
+  filter: blur(5px) brightness(1.4) saturate(1.45);
+  opacity: 0.68;
+  mask-image: linear-gradient(
+    transparent,
+    #000 16%,
+    #0009 31%,
+    transparent 46%
+  );
+}
+.glassLight {
+  position: absolute;
+  bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #14141beb;
+  box-shadow: 0 5px 25px #0006;
+  border: 1px solid #ffffff25;
+  border-radius: 28px;
+  padding: 4px 19px 4px 6px;
+  z-index: 2;
+}
+.glassLight button {
+  border-radius: 50%;
+}
+.glassLight > svg {
+  color: #ffd58b;
+}
+.glassLight input {
+  width: 128px;
+  margin: 0;
+  cursor: pointer;
+}

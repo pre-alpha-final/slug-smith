@@ -144,6 +144,8 @@ function Transit() {
   );
 }
 export function Cover({ id }: { id: Id }) {
+  if (id === "glass")
+    return <img alt="" src={import.meta.env.BASE_URL + "glass.jpg"} />;
   return id === "brand" ? (
     <Forma />
   ) : id === "metro" ? (

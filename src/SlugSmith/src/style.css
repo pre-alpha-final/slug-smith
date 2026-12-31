@@ -125,11 +125,15 @@ h1 {
 }
 .gallery {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: clamp(16px, 1.7vw, 28px);
 }
 .tile {
-  display: block;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 0;
   position: relative;
   text-align: left;
   background: #1b1c20;
@@ -144,6 +148,7 @@ h1 {
   transform: translateY(-4px);
 }
 .cover {
+  width: 100%;
   aspect-ratio: 1.16;
   overflow: hidden;
   position: relative;
@@ -164,10 +169,10 @@ h1 {
   transform: scale(1.045);
 }
 .caption {
-  padding: clamp(18px, 1.75vw, 28px);
+  padding: clamp(15px, 1.4vw, 22px);
 }
 .caption strong {
-  font: 600 clamp(18px, 1.67vw, 26px) "Space Grotesk Variable";
+  font: 600 clamp(18px, 1.52vw, 24px) "Space Grotesk Variable";
   letter-spacing: -0.045em;
 }
 .caption svg {
@@ -586,6 +591,11 @@ input[type="color"] {
 }
 .season3 {
   background: radial-gradient(ellipse at 60% 58%, #f6fcff, #9aafbf);
+}
+@media (max-width: 1140px) {
+  .gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 @media (max-width: 980px) {
   .home main {
